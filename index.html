@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Rendimientos | Nu, Revolut y Mercado Pago</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Calculadora de Rendimientos</h1>
+      <p class="subtitle">Selecciona un banco e instrumento para calcular su rendimiento individual</p>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <section class="panel" id="selector-panel" aria-label="Selector de instrumentos">
+      <div class="panel-header">
+        <h2>Agregar instrumento</h2>
+        <div class="sync-controls">
+          <span id="nu-sync-status" class="sync-status">Cargando tasas...</span>
+          <button type="button" id="refresh-nu-btn" class="btn-secondary">Actualizar tasas</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="instrument-selector">Banco e instrumento</label>
+        <select id="instrument-selector" class="selector-main">
+          <option value="">-- Selecciona un banco e instrumento --</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel" id="results-panel" aria-label="Instrumentos seleccionados">
+      <div class="panel-header">
+        <h2>Instrumentos seleccionados</h2>
+        <span class="panel-hint">Ajusta el monto y el plazo de cada instrumento</span>
+      </div>
+
+      <div id="entries-container" class="results-placeholder">
+        <p>Aún no has seleccionado ningún instrumento. Elige uno en el menú de arriba.</p>
+      </div>
+
+      <div id="summary-container" class="summary-bar" hidden></div>
+
+      <p class="disclaimer">
+        Las tasas mostradas son de referencia y están sujetas a condiciones, topes y actualizaciones de cada institución.
+      </p>
+    </section>
+  </main>
+
+  <script defer src="js/core/models.js"></script>
+  <script defer src="js/core/validators.js"></script>
+  <script defer src="js/core/calculator.js"></script>
+  <script defer src="js/core/nuHtmlParser.js"></script>
+  <script defer src="js/core/mercadoPagoHtmlParser.js"></script>
+  <script defer src="js/data/nuRates.generated.js"></script>
+  <script defer src="js/data/instruments.js"></script>
+  <script defer src="js/services/ratesCrawlerService.js"></script>
+  <script defer src="js/services/yieldService.js"></script>
+  <script defer src="js/ui/dom.js"></script>
+  <script defer src="js/ui/renderer.js"></script>
+  <script defer src="js/ui/main.js"></script>
+</body>
+</html>
